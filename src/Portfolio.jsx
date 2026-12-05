@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import styles from "./Portfolio.module.css";
 import { FEATURED_PROJECTS } from "./data/projects";
+import homePageImage from "./assests/Home_Page.png";
 
-/* Swap for your own asset, e.g. import heroImg from "./assets/hero.jpg" */
-const HERO_IMAGE = null;
+const HERO_IMAGE = homePageImage;
 
 const NAV = [
   { label: "Work", href: "#work" },
@@ -15,16 +15,15 @@ const NAV = [
 const FOCUS = ["UX Research", "UX & UI Design", "Design Systems", "Mobile & Web"];
 
 const EXPERIENCE = [
-  { company: "DXC Technologies", role: "Product Designer", period: "Aug 2024 – Present" },
-  { company: "Cognizant", role: "Program Analyst Trainee", period: "Feb 2022 – Apr 2023" },
-  { company: "Tata Consultancy Services", role: "System Engineer", period: "Jan 2019 – Feb 2022" },
+  { company: "Predict Growth", role: "UI/UX Design Intern", period: "Mar 2023 – Jun 2023" },
+  { company: "HummingWave Technologies", role: "UI/UX Designer", period: "Jun 2023 – Jun 2024" },
+  { company: "HummingWave Technologies", role: "Product Designer", period: "Jun 2024 – Dec 2025" },
+  { company: "Cloudphysician.ai", role: "Freelance Product Designer", period: "Jul 2026 – Sep 2026" },
 ];
 
 const LINKS = [
-  { label: "LinkedIn", href: "#" },
-  { label: "Dribbble", href: "#" },
-  { label: "GitHub", href: "#" },
-  { label: "Email", href: "mailto:hello@example.com" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/uijasme" },
+  { label: "Email", href: "mailto:uiuxwith@gmail.com" },
 ];
 
 const Arrow = () => (
@@ -32,6 +31,18 @@ const Arrow = () => (
     <path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" strokeWidth="1.2" />
   </svg>
 );
+
+function handleHeaderNavigation(event, href) {
+  event.preventDefault();
+  window.history.replaceState(
+    window.history.state,
+    "",
+    window.location.pathname + window.location.search,
+  );
+  document.getElementById(href.slice(1))?.scrollIntoView({
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+  });
+}
 
 function PhoneMock({ variant }) {
   const isGarage = variant === "garage";
@@ -76,7 +87,7 @@ export default function Portfolio() {
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <a href="#top" className={styles.logo}>
+        <a href="#top" className={styles.logo} onClick={(event) => handleHeaderNavigation(event, "#top")}>
           Jasmine Noor.
         </a>
         <nav aria-label="Primary">
@@ -87,6 +98,7 @@ export default function Portfolio() {
                   href={item.href}
                   className={`${styles.navLink} ${i === 0 ? styles.navActive : ""}`}
                   aria-current={i === 0 ? "page" : undefined}
+                  onClick={(event) => handleHeaderNavigation(event, item.href)}
                 >
                   {item.label}
                 </a>
@@ -112,7 +124,7 @@ export default function Portfolio() {
           </div>
           <div className={styles.heroImage}>
             {HERO_IMAGE ? (
-              <img src={HERO_IMAGE} alt="Monstera leaves in soft window light" />
+              <img src={HERO_IMAGE} alt="Yamaha app home screen" />
             ) : (
               <div className={styles.heroPlaceholder} role="img" aria-label="Hero image placeholder" />
             )}
@@ -179,7 +191,7 @@ export default function Portfolio() {
           <h2 className={styles.sectionTitle}>Experience</h2>
           <ul className={styles.jobs}>
             {EXPERIENCE.map((job) => (
-              <li key={job.company} className={styles.job}>
+              <li key={`${job.company}-${job.period}`} className={styles.job}>
                 <div>
                   <p className={styles.jobCompany}>{job.company}</p>
                   <p className={styles.jobRole}>{job.role}</p>
@@ -196,7 +208,12 @@ export default function Portfolio() {
         <ul className={styles.footerLinks}>
           {LINKS.map((l) => (
             <li key={l.label}>
-              <a href={l.href} className={styles.textLink}>
+              <a
+                href={l.href}
+                className={styles.textLink}
+                target={l.href.startsWith("https://") ? "_blank" : undefined}
+                rel={l.href.startsWith("https://") ? "noopener noreferrer" : undefined}
+              >
                 {l.label} <Arrow />
               </a>
             </li>
