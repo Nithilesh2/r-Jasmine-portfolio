@@ -115,7 +115,7 @@ export default function Portfolio() {
     <div className={styles.page}>
       <header className={styles.header}>
         <a href="#top" className={styles.logo} onClick={(event) => handleHeaderNavigation(event, "#top")}>
-          Jasmine Noor.
+          D B Jasmine.
         </a>
         <nav aria-label="Primary">
           <ul className={styles.nav}>
@@ -138,7 +138,7 @@ export default function Portfolio() {
       <main id="top">
         <section className={styles.hero}>
           <div className={styles.heroText}>
-            <p className={styles.eyebrow}>UX · UI · Mobile</p>
+            <p className={styles.eyebrow}>UX · UI · Mobile · Web</p>
             <HeroTitle />
             <p className={styles.heroLead}>
               I craft clean, intuitive and meaningful product experiences across web and mobile.
@@ -234,7 +234,7 @@ export default function Portfolio() {
       </main>
 
       <footer id="contact" className={styles.footer}>
-        <span className={styles.logo}>Jasmine Noor.</span>
+        <span className={styles.logo}>D B Jasmine.</span>
         <ul className={styles.footerLinks}>
           {LINKS.map((l) => (
             <li key={l.label}>
