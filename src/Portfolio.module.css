@@ -163,13 +163,13 @@
 .resumeButton {
   background: #FB6203;
   color: #1f1d1b !important;
-  font-weight: 600;
+  font-weight: 500;
 }
 .resumeButton:hover {
   background: #e85800;
 }
 .heroImage {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 7 / 5;
   border-radius: 20px;
   overflow: hidden;
 }
