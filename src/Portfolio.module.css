@@ -90,6 +90,9 @@
   align-items: center;
   padding-bottom: 64px;
 }
+.heroText {
+  max-width: 720px;
+}
 .eyebrow {
   margin: 0 0 22px;
   font-size: 10px;
@@ -98,7 +101,7 @@
   color: var(--muted);
 }
 .heroTitle {
-  margin: 0 0 20px;
+  margin: 0 0 8px;
   font-family: var(--serif);
   font-style: italic;
   font-weight: 400;
@@ -106,6 +109,30 @@
   line-height: 1.12;
   letter-spacing: -0.02em;
   max-width: 14em;
+  color: #000;
+}
+.rotatingText {
+  min-height: 1.2em;
+  margin-bottom: 22px;
+  overflow: hidden;
+  color: #FB6203;
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.2;
+}
+.rotatingText span {
+  display: inline-block;
+  animation: textEnter 0.5s ease;
+}
+@keyframes textEnter {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 .heroLead {
   margin: 0 0 28px;
@@ -113,6 +140,11 @@
   font-family: var(--serif);
   font-size: 16px;
   line-height: 1.6;
+}
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 .button {
   display: inline-flex;
@@ -128,31 +160,29 @@
 .button:hover {
   background: #3b3835;
 }
-.arrow {
-  width: 10px;
-  height: 10px;
-  flex: none;
+.resumeButton {
+  background: #FB6203;
+  color: #1f1d1b !important;
+  font-weight: 600;
 }
-
+.resumeButton:hover {
+  background: #e85800;
+}
 .heroImage {
   aspect-ratio: 1 / 1;
   border-radius: 20px;
   overflow: hidden;
-  background: #f0f8ff;
 }
 .heroImage img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
 }
-.heroPlaceholder {
-  width: 100%;
-  height: 100%;
-  background:
-    radial-gradient(ellipse 40% 55% at 75% 70%, #2d3a2b 0%, transparent 70%),
-    radial-gradient(ellipse 35% 40% at 40% 85%, #3f4d38 0%, transparent 70%),
-    linear-gradient(115deg, #e6ddd2 0%, #d7cbbc 45%, #ece5da 100%);
+.arrow {
+  width: 10px;
+  height: 10px;
+  flex: none;
 }
 
 /* sections */
@@ -408,7 +438,6 @@
   }
   .heroImage {
     order: -1;
-    aspect-ratio: 4 / 3;
   }
   .job {
     flex-direction: column;
@@ -422,6 +451,9 @@
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;
+  }
+  .rotatingText span {
+    animation: none;
   }
 }
 

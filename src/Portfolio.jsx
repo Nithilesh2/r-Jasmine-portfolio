@@ -1,7 +1,9 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import styles from "./Portfolio.module.css";
 import { FEATURED_PROJECTS } from "./data/projects";
 import homePageImage from "./assests/Home_Page.png";
+import resume from "./assests/D B Jasmine Resume.pdf";
 
 const HERO_IMAGE = homePageImage;
 
@@ -15,16 +17,18 @@ const NAV = [
 const FOCUS = ["UX Research", "UX & UI Design", "Design Systems", "Mobile & Web"];
 
 const EXPERIENCE = [
-  { company: "Predict Growth", role: "UI/UX Design Intern", period: "Mar 2023 – Jun 2023" },
-  { company: "HummingWave Technologies", role: "UI/UX Designer", period: "Jun 2023 – Jun 2024" },
-  { company: "HummingWave Technologies", role: "Product Designer", period: "Jun 2024 – Dec 2025" },
   { company: "Cloudphysician.ai", role: "Freelance Product Designer", period: "Jul 2026 – Sep 2026" },
+  { company: "HummingWave Technologies", role: "Product Designer", period: "Jun 2024 – Dec 2025" },
+  { company: "HummingWave Technologies", role: "UI/UX Designer", period: "Jun 2023 – Jun 2024" },
+  { company: "Predict Growth", role: "UI/UX Design Intern", period: "Mar 2023 – Jun 2023" },
 ];
 
 const LINKS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/uijasme" },
   { label: "Email", href: "mailto:uiuxwith@gmail.com" },
 ];
+
+const rotatingTexts = ["Scaling ideas.", "Mobile and Web.", "Crafting experiences."];
 
 const Arrow = () => (
   <svg className={styles.arrow} viewBox="0 0 12 12" aria-hidden="true">
@@ -42,6 +46,29 @@ function handleHeaderNavigation(event, href) {
   document.getElementById(href.slice(1))?.scrollIntoView({
     behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
   });
+}
+
+function HeroTitle() {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const interval = setInterval(() => {
+      setActiveIndex((previousIndex) => (previousIndex + 1) % rotatingTexts.length);
+    }, 2500);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className={styles.heroTitleGroup}>
+      <h1 className={styles.heroTitle}>Product Designer</h1>
+      <div className={styles.rotatingText}>
+        <span key={activeIndex}>{rotatingTexts[activeIndex]}</span>
+      </div>
+    </div>
+  );
 }
 
 function PhoneMock({ variant }) {
@@ -111,23 +138,26 @@ export default function Portfolio() {
       <main id="top">
         <section className={styles.hero}>
           <div className={styles.heroText}>
-            <p className={styles.eyebrow}>Product Designer / UX · UI · Mobile</p>
-            <h1 className={styles.heroTitle}>
-              Designing thoughtful digital experiences for real people.
-            </h1>
+            <p className={styles.eyebrow}>UX · UI · Mobile</p>
+            <HeroTitle />
             <p className={styles.heroLead}>
               I craft clean, intuitive and meaningful product experiences across web and mobile.
             </p>
-            <a href="#work" className={styles.button}>
-              View Work <Arrow />
-            </a>
+            <div className={styles.heroActions}>
+              <a href="#work" className={styles.button}>
+                View Work
+              </a>
+              <a
+                href={resume}
+                className={`${styles.button} ${styles.resumeButton}`}
+                download="D B Jasmine Resume.pdf"
+              >
+                Download Resume
+              </a>
+            </div>
           </div>
           <div className={styles.heroImage}>
-            {HERO_IMAGE ? (
-              <img src={HERO_IMAGE} alt="Yamaha app home screen" />
-            ) : (
-              <div className={styles.heroPlaceholder} role="img" aria-label="Hero image placeholder" />
-            )}
+            <img src={HERO_IMAGE} alt="Yamaha app home screen" />
           </div>
         </section>
 
