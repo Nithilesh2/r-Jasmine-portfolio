@@ -75,12 +75,12 @@ import lendingCcm1 from "../assests/FinnableFordevs/CCM-1.png"
 import lendingCcm2 from "../assests/FinnableFordevs/CCM-2.png"
 import lendingCcm2Alternate from "../assests/FinnableFordevs/CCM-2-1.png"
 import lendingPartnerDashboard from "../assests/FinnableFordevs/Partner Dashboard.png"
-import yamahaBikeDetails from "../assests/yamahaForDevs/Bike details.png"
-import yamahaHome from "../assests/yamahaForDevs/Home page.png"
-import yamahaLanguage from "../assests/yamahaForDevs/Language selection.png"
-import yamahaSignup from "../assests/yamahaForDevs/Sign up page.png"
-import yamahaSignup1 from "../assests/yamahaForDevs/Sign up page-1.png"
-import yamahaSignup2 from "../assests/yamahaForDevs/Sign up page-2.png"
+import yamahaBikeDetails from "../assests/YamahaForDevs/Bike details.png"
+import yamahaHome from "../assests/YamahaForDevs/Home page.png"
+import yamahaLanguage from "../assests/YamahaForDevs/Language selection.png"
+import yamahaSignup from "../assests/YamahaForDevs/Sign up page.png"
+import yamahaSignup1 from "../assests/YamahaForDevs/Sign up page-1.png"
+import yamahaSignup2 from "../assests/YamahaForDevs/Sign up page-2.png"
 
 export const PROJECTS = [
   {
