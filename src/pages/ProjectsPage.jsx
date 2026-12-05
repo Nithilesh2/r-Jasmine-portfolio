@@ -11,8 +11,7 @@ export default function ProjectsPage() {
         </Link>
 
         <header className={styles.header}>
-          <p className={styles.eyebrow}>Selected work</p>
-          <h1 className={styles.title}>All Projects</h1>
+          <h1 className={styles.title}>Selected works</h1>
         </header>
 
         <div className={styles.list}>

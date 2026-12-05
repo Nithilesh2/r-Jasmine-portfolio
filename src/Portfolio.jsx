@@ -71,45 +71,6 @@ function HeroTitle() {
   );
 }
 
-function PhoneMock({ variant }) {
-  const isGarage = variant === "garage";
-  return (
-    <div className={styles.phone} aria-hidden="true">
-      <div className={styles.phoneScreen}>
-        {isGarage ? (
-          <>
-            <p className={styles.phoneTitle}>My Garage</p>
-            <div className={styles.phoneBike} />
-            <div className={styles.phoneTiles}>
-              {["Fuel", "Service", "Expenses", "Trips"].map((t) => (
-                <span key={t} className={styles.phoneTile} />
-              ))}
-            </div>
-            <div className={styles.phoneStat}>
-              <small>Mileage</small>
-              <strong>42.8 km/l</strong>
-            </div>
-          </>
-        ) : (
-          <>
-            <p className={styles.phoneTitle}>School Diary</p>
-            <p className={styles.phoneGreeting}>
-              Good Morning,
-              <br />
-              <strong>Student</strong>
-            </p>
-            <div className={styles.phoneTiles}>
-              {["Homework", "Notices", "Attendance", "Reports"].map((t) => (
-                <span key={t} className={styles.phoneTile} />
-              ))}
-            </div>
-          </>
-        )}
-      </div>
-    </div>
-  );
-}
-
 export default function Portfolio() {
   return (
     <div className={styles.page}>
@@ -171,17 +132,6 @@ export default function Portfolio() {
           <div className={styles.projects}>
             {FEATURED_PROJECTS.map((p) => (
               <article key={p.slug} className={styles.project}>
-                <Link
-                  to={`/work/${p.slug}`}
-                  className={`${styles.projectMedia} ${styles[p.tone]}`}
-                  aria-label={`View ${p.title} case study`}
-                >
-                  {p.cardImage ? (
-                    <img src={p.cardImage} alt={`${p.title} screens`} />
-                  ) : (
-                    <PhoneMock variant={p.cardMock} />
-                  )}
-                </Link>
                 <div className={styles.projectInfo}>
                   <div>
                     <h3 className={styles.projectTitle}>
@@ -189,9 +139,6 @@ export default function Portfolio() {
                     </h3>
                     <p className={styles.projectText}>{p.summary}</p>
                   </div>
-                  <Link to={`/work/${p.slug}`} className={styles.projectArrow} aria-label={`Open ${p.title}`}>
-                    <Arrow />
-                  </Link>
                 </div>
               </article>
             ))}
